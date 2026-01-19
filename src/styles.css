@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===============================
+   Estilos globales propios
+   =============================== */
+
+:root {
+  --primary: #2563eb;
+  --danger: #dc2626;
+  --warning: #f59e0b;
+  --success: #16a34a;
+  --bg: #f4f6f9;
+}
+
+body {
+  @apply bg-gray-100 text-gray-800;
+  font-family: Inter, system-ui, sans-serif;
+}

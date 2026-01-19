@@ -1,0 +1,21 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+  <div class="bg-white p-8 rounded-xl shadow w-80 space-y-4">
+    <h2 class="text-xl font-bold text-center">🔐 Acceso</h2>
+
+    <input class="w-full border p-2 rounded"
+      placeholder="Usuario corto"
+      [(ngModel)]="usuario" />
+
+    <select class="w-full border p-2 rounded" [(ngModel)]="rol">
+      <option value="ejecutivo">Ejecutivo</option>
+      <option value="jefe">Jefatura</option>
+    </select>
+
+    <input class="w-full border p-2 rounded" placeholder="Clave cualquiera" type="password" />
+
+    <button (click)="ingresar"
+      class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+      Ingresar
+    </button>
+  </div>
+</div>

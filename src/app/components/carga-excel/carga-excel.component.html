@@ -1,0 +1,13 @@
+<div class="mb-6">
+  <input
+    type="file"
+    accept=".xlsx,.xls"
+    (change)="cargar($event)"
+    class="block w-full text-sm
+           file:mr-4 file:py-2 file:px-4
+           file:rounded-md file:border-0
+           file:text-sm file:font-semibold
+           file:bg-primary file:text-white"
+  />
+  <p *ngIf="mensaje" class="text-green-600 mt-2">{{ mensaje }}</p>
+</div>

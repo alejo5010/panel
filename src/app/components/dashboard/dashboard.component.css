@@ -1,0 +1,27 @@
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.kpi-card {
+  padding: 20px;
+  border-radius: 14px;
+  color: white;
+}
+
+.kpi-card h3 {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.kpi-card span {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.kpi-primary { background: var(--primary); }
+.kpi-danger { background: var(--danger); }
+.kpi-warning { background: var(--warning); }
+.kpi-success { background: var(--success); }

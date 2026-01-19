@@ -1,0 +1,21 @@
+<table class="min-w-full bg-white rounded shadow">
+  <thead class="bg-gray-100">
+    <tr>
+      <th class="p-2">ID</th>
+      <th class="p-2">Nombre</th>
+      <th class="p-2">Responsable</th>
+      <th class="p-2">Estado</th>
+      <th class="p-2">Días</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let c of clientesService.getClientes()" class="border-t">
+      <td class="p-2">{{ c.id }}</td>
+      <td class="p-2">{{ c.nombre }}</td>
+      <td class="p-2">{{ c.responsable }}</td>
+      <td class="p-2">{{ c.estado }}</td>
+      <td class="p-2">{{ c.dias }}</td>
+    </tr>
+  </tbody>
+</table>

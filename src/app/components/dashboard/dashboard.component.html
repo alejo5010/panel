@@ -1,0 +1,38 @@
+<div class="p-6 bg-gray-100 min-h-screen">
+
+  <div class="flex justify-between mb-6">
+    <h1 class="text-3xl font-bold">📊 Dashboard</h1>
+    <input type="file" (change)="cargar($event)">
+  </div>
+
+  <!-- KPIs -->
+  <div class="grid grid-cols-4 gap-4 mb-6">
+    <div class="bg-white p-4 rounded shadow">Total: {{ cs.total() }}</div>
+    <div class="bg-white p-4 rounded shadow">En plazo: {{ cs.enPlazo() }}</div>
+    <div class="bg-white p-4 rounded shadow text-red-600">Atrasados: {{ cs.atrasados() }}</div>
+    <div class="bg-white p-4 rounded shadow text-orange-600">Reparos: {{ cs.conReparo() }}</div>
+  </div>
+
+  <!-- Tabla -->
+  <table class="w-full bg-white rounded shadow text-sm">
+    <thead class="bg-gray-200">
+      <tr>
+        <th class="p-2">Código</th>
+        <th class="p-2">Cliente</th>
+        <th class="p-2">Responsable</th>
+        <th class="p-2">Estado</th>
+        <th class="p-2">Prioridad</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of clientes()" class="border-t">
+        <td class="p-2 font-mono">{{ c.codigo }}</td>
+        <td class="p-2">{{ c.nombre }}</td>
+        <td class="p-2">{{ c.responsable }}</td>
+        <td class="p-2">{{ c.estado }}</td>
+        <td class="p-2">{{ c.prioridad }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

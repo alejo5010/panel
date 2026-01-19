@@ -1,0 +1,68 @@
+<!-- LOGIN -->
+<div *ngIf="!usuarioActivo"
+     class="min-h-screen flex items-center justify-center bg-gray-100">
+
+  <div class="bg-white p-6 rounded-xl shadow w-full max-w-sm">
+    <h2 class="text-xl font-bold mb-4 text-center">🔐 Acceso al Panel</h2>
+
+    <input
+      [(ngModel)]="usuarioInput"
+      placeholder="Usuario (ej: maria)"
+      class="border rounded px-3 py-2 w-full mb-3">
+
+    <input
+      [(ngModel)]="claveInput"
+      type="password"
+      placeholder="Contraseña (cualquiera 😅)"
+      class="border rounded px-3 py-2 w-full mb-3">
+
+    <button
+      (click)="login()"
+      class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+      Entrar
+    </button>
+
+    <p *ngIf="errorLogin" class="text-red-500 text-sm mt-2">
+      Usuario requerido
+    </p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div *ngIf="usuarioActivo" class="min-h-screen bg-gray-100 p-6">
+
+  <div class="flex justify-between mb-6">
+    <h1 class="text-2xl font-bold">
+      Panel de {{ usuarioActivo | uppercase }}
+    </h1>
+
+    <button (click)="logout()" class="text-sm text-red-600">
+      Cerrar sesión
+    </button>
+  </div>
+
+  <input type="file" (change)="cargarExcel($event)" class="mb-4" />
+
+  <div class="bg-white rounded shadow p-4">
+    <h2 class="font-bold mb-3">
+      📂 Clientes asignados
+      <span class="text-red-600 ml-2">
+        (Atrasados: {{ atrasados }})
+      </span>
+    </h2>
+
+    <table class="min-w-full text-sm">
+      <tr class="bg-gray-100">
+        <th class="p-2">Código</th>
+        <th class="p-2">Cliente</th>
+        <th class="p-2">Estado</th>
+      </tr>
+
+      <tr *ngFor="let c of clientesVisibles()" class="border-t">
+        <td class="p-2">{{ c.codigo }}</td>
+        <td class="p-2">{{ c.nombre }}</td>
+        <td class="p-2">{{ c.estado }}</td>
+      </tr>
+    </table>
+  </div>
+</div>
